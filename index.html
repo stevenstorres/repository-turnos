@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Turnos QR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>📱 Sistema de Turnos QR</h1>
+
+        <p>Ingrese su nombre</p>
+
+        <input type="text" id="nombre" placeholder="Escriba su nombre">
+
+        <button id="btnTurno">
+            Tomar turno
+        </button>
+
+        <h2 id="mensaje"></h2>
+
+        <div id="qrcode"></div>
+
+        <h3>Personas en espera</h3>
+
+        <ul id="listaTurnos"></ul>
+
+    </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
