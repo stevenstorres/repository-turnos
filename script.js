@@ -3,7 +3,9 @@ import {
   getFirestore,
   collection,
   addDoc,
-  getDocs
+  getDocs,
+  query,
+  orderBy
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -25,8 +27,15 @@ const listaTurnos = document.getElementById("listaTurnos");
 async function cargarTurnos() {
   listaTurnos.innerHTML = "";
 
-  const consulta = await getDocs(collection(db, "turnos"));
+  const q = query(
 
+        collection(db, "turnos"),
+
+        orderBy("numeroTurno", "asc")
+
+    );
+
+    const consulta = await getDocs(q); 
   consulta.forEach((doc) => {
     const dato = doc.data();
 
@@ -36,7 +45,6 @@ async function cargarTurnos() {
     listaTurnos.appendChild(li);
   });
 }
-
 btnTurno.addEventListener("click", async () => {
 
   if (nombre.value.trim() === "") {
@@ -48,8 +56,9 @@ btnTurno.addEventListener("click", async () => {
   const numeroTurno = consulta.size + 1;
 
   await addDoc(collection(db, "turnos"), {
-    nombre: nombre.value,
+    nombre: nombre.value, 
     turno: "T" + numeroTurno
+    numeroTurno: numeroTurno
   });
 
   mensaje.textContent = "Tu turno es: T" + numeroTurno;
@@ -67,6 +76,6 @@ new QRCode(document.getElementById("qrcode"), {
   nombre.value = "";
 
   cargarTurnos();
-});
+}); 
 
 cargarTurnos();
